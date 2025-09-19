@@ -1,4 +1,4 @@
-# 🖥Microcomputers Repository
+# Microcomputers Repository
 
 This repository contains the projects developed for the **Microcomputers** course.  
 All the code here is written using **MicroPython** on a **Raspberry Pi Pico W**, programmed via the **Thonny IDE**.
