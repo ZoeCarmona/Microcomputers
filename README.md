@@ -1,41 +1,51 @@
-# Microcomputers Repository
+# Project 01 – LED Control
 
-This repository contains the projects developed for the **Microcomputers** course.  
-All the code here is written using **MicroPython** on a **Raspberry Pi Pico W**, programmed via the **Thonny IDE**.
-
----
-
-## Repository Structure
-
-- `/P01/` → Project 01: Led Control
+## Overview
+This project controls an **8-LED bargraph** using a **Raspberry Pi Pico W** programmed in **MicroPython**.  
+Three switches connected to GPIO pins act as inputs to select different LED patterns.
 
 ---
 
-## Topics Covered
-
-- Introduction to **microcontrollers** and embedded systems.  
-- Basics of **GPIO control** (LEDs, buttons, switches).  
-- **Delays and timers** with MicroPython.  
-
----
-
-## ⚙Requirements
-
-To run the code in this repository you’ll need:
-
-- **Raspberry Pi Pico W** board.  
-- **Thonny IDE** (with MicroPython firmware installed on the Pico).  
-- USB cable for flashing and powering the board.  
-- External components such as LEDs, resistors, buttons, and sensors (Depends on the practice).  
+## Files
+- **`main.py`** → Main program. Reads switch states (GP11, GP15, GP17) and selects the LED pattern.  
+- **`Bargraph_Write_Shift_Byte.py`** → Helper functions to drive the LED bargraph (shift left, right, zig-zag, blink, etc.).  
+- **`test_switch11.py`** → Debug script used to verify correct wiring of switches and Pico pins (not part of final functionality).  
 
 ---
 
-## How to Use
+## Hardware
+- Raspberry Pi Pico W  
+- 8-LED bargraph  
+- 220 Ω resistors (one per LED)  
+- 3 DIP switches (or pushbuttons)  
+- Breadboard + wires  
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/ZoeCarmona/Microcomputers.git
-2. Configurate your Raspberry Pi Pico W on your computer using Thonny IDE.
-3. Create the hardware (depends on the project).
-4. Enjoy !
+**Connections**  
+- LEDs → GPIO2–GPIO9  
+- Switches:  
+  - GP11, GP15, GP17 → one side of switches  
+  - Other side of switches → GND  
 
+---
+
+## Usage
+1. Install **MicroPython** on your Pico W.  
+2. Open **Thonny IDE**.  
+3. Copy `main.py` and `Bargraph_Write_Shift_Byte.py` to the Pico.  
+4. Reset the board.  
+5. Use the 3 switches to select a pattern:
+
+-------------------------------------------------------------
+| GP11 | GP15 | GP17 | Pattern                              |
+|------|------|------|--------------------------------------|
+|  0   |  0   |  0   | Off (all LEDs)                       |
+|  0   |  0   |  1   | Blink (all on/off)                   |
+|  0   |  1   |  0   | Nibbles (half bar alternates)        |
+|  0   |  1   |  1   | Half_Nibbles_Right (pairs moving →)  |
+|  1   |  0   |  0   | Half_Nibbles_Left (pairs moving ←)   |
+|  1   |  0   |  1   | Shift_Right (single LED →)           |
+|  1   |  1   |  0   | Shift_Left (single LED ←)            |
+|  1   |  1   |  1   | Zig_Zag (bounce left/right)          |
+-------------------------------------------------------------
+
+---
